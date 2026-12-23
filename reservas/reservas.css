@@ -1,0 +1,122 @@
+/* Marca Proyecto Ser: 07E + Outfit (manual del 25/10/2026) */
+@font-face {
+  font-family: Outfit;
+  src: url(outfit.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --tinta: #272B47;
+  --marfil: #F7F3E7;
+  --terracota: #AE5E48;
+  --salvia: #C4CBB5;
+  --linea: rgba(39, 43, 71, .45);
+  --margen: clamp(1.5rem, 6vw, 4.5rem);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--marfil);
+  color: var(--tinta);
+  font: 400 1.0625rem/1.4 Outfit, system-ui, sans-serif;
+}
+h1, h2, p, fieldset, legend { margin: 0; padding: 0; border: 0; }
+
+/* Portada */
+.portada {
+  position: relative;
+  overflow: hidden;
+  background: var(--tinta);
+  color: var(--marfil);
+  padding: 2rem var(--margen) 2.75rem;
+}
+.curvas { position: absolute; top: 0; right: 0; height: 100%; width: 34%; overflow: visible; }
+.firma { position: relative; display: block; width: 220px; height: auto; }
+.portada-texto { position: relative; margin-top: 3.25rem; max-width: 25rem; padding-right: 18%; }
+h1 { font-weight: 600; font-size: clamp(2.375rem, 10.5vw, 3.75rem); line-height: 1.08; letter-spacing: -.01em; text-wrap: balance; }
+.portada-texto p { margin-top: 1rem; font-size: 1.125rem; }
+
+/* Días */
+main { padding: 2.25rem var(--margen) 3rem; max-width: 44rem; }
+.dias legend { font-weight: 600; font-size: 1.5rem; margin-bottom: 1rem; }
+.lista-dias { display: grid; grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); gap: .75rem; }
+.dia { position: relative; display: block; cursor: pointer; }
+.dia input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.dia-cara {
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 8.25rem; padding: .875rem 1rem .9375rem;
+  border: 1.5px solid var(--linea); border-radius: 14px;
+  transition: background-color .15s, color .15s, border-color .15s;
+}
+.dia-numero { font-weight: 600; font-size: 3rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.dia-semana, .dia-mes { font-weight: 500; font-size: 1rem; line-height: 1.25; }
+.dia-hora { font-size: .9375rem; line-height: 1.25; }
+.dia:hover .dia-cara { border-color: var(--tinta); }
+.dia input:checked + .dia-cara { background: var(--tinta); border-color: var(--tinta); color: var(--marfil); }
+.dia input:focus-visible + .dia-cara { outline: 3px solid var(--terracota); outline-offset: 3px; }
+.dia-espera { min-height: 8.25rem; border-radius: 14px; background: var(--salvia); opacity: .45; animation: espera 1.4s ease-in-out infinite alternate; }
+@keyframes espera { to { opacity: .2; } }
+.aviso { margin-top: .875rem; }
+.aviso:empty { display: none; }
+
+/* Datos */
+.datos { margin-top: 2.25rem; display: grid; gap: 1.375rem; }
+.campo label { display: block; font-weight: 500; margin-bottom: .4375rem; }
+.opcional { font-weight: 400; white-space: nowrap; }
+.opcional::before { content: "· "; }
+.campo input, .campo textarea {
+  display: block; width: 100%; padding: .8125rem .9375rem;
+  font: inherit; color: inherit; background: transparent;
+  border: 1.5px solid var(--linea); border-radius: 10px;
+}
+.campo textarea { resize: vertical; min-height: 7rem; }
+.campo input:hover, .campo textarea:hover { border-color: var(--tinta); }
+.campo input:focus, .campo textarea:focus { outline: 3px solid var(--terracota); outline-offset: 1px; border-color: var(--tinta); }
+[aria-invalid="true"] { border-color: var(--terracota) !important; border-width: 2px !important; }
+.error { margin-top: .5rem; font-weight: 500; }
+.trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+button {
+  font: 600 1.125rem/1.2 Outfit, system-ui, sans-serif;
+  color: var(--marfil); background: var(--tinta);
+  border: 1.5px solid var(--tinta); border-radius: 999px;
+  min-height: 3.375rem; padding: .875rem 1.75rem; cursor: pointer;
+}
+button:hover { background: #1c1f36; }
+button:focus-visible { outline: 3px solid var(--terracota); outline-offset: 3px; }
+button[disabled] { opacity: .6; cursor: progress; }
+#enviar { width: 100%; }
+.secundario { margin-top: 1rem; background: transparent; color: var(--tinta); }
+.secundario:hover { background: var(--tinta); color: var(--marfil); }
+.nota { font-size: .9375rem; }
+.otro-dia { margin-top: 2.25rem; padding-top: 1.375rem; border-top: 1.5px solid var(--linea); }
+.otro-dia strong { font-weight: 600; }
+.listo:focus { outline: none; }
+.listo h2 { font-weight: 600; font-size: clamp(1.875rem, 7.5vw, 2.75rem); line-height: 1.12; text-wrap: balance; }
+.listo p { margin-top: 1rem; font-size: 1.125rem; max-width: 32rem; }
+.sin-js { padding: 0 var(--margen) 3rem; }
+
+@media (max-width: 23rem) {
+  .portada-texto { padding-right: 0; }
+  h1 { font-size: 2.125rem; }
+  .curvas { right: -4.5rem; }
+  .lista-dias { grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr)); gap: .5rem; }
+  .dia-cara { padding: .75rem; }
+  .dia-numero { font-size: 2.5rem; }
+}
+@media (min-width: 40rem) { .portada-texto { padding-right: 0; } .portada-texto p { max-width: 19rem; } }
+@media (min-width: 72rem) {
+  body { display: grid; grid-template-columns: minmax(26rem, 5fr) 7fr; min-height: 100vh; }
+  .portada { position: sticky; top: 0; height: 100vh; padding: 3.5rem; }
+  .portada-texto { margin-top: 5rem; max-width: 24rem; padding-right: 0; }
+  .portada-texto p { max-width: 15rem; }
+  h1 { font-size: clamp(2.75rem, 3.6vw, 3.75rem); }
+  .curvas { width: 32%; }
+  .firma { width: 250px; }
+  main { align-self: center; width: 100%; padding: 3.5rem 4.5rem; }
+  #enviar { width: auto; justify-self: start; }
+  .sin-js { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
